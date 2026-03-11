@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Etech Scraper is a Manifest V3 Chrome Extension that discovers product pages from sitemap XMLs and exports structured product data into per-product folders with assets and Shopify-ready CSV."
+    />
+
+    <meta property="og:title" content="Etech Scraper — sitemap-driven product scraper" />
+    <meta
+      property="og:description"
+      content="Discover product URLs from sitemaps, scrape product details, download assets into per-product folders, and export Shopify-ready CSV."
+    />
+    <meta property="og:type" content="website" />
+
+    <title>Etech Scraper — sitemap-driven product scraper</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffffff' d='M12 18c0-3.3 2.7-6 6-6h28c3.3 0 6 2.7 6 6v28c0 3.3-2.7 6-6 6H18c-3.3 0-6-2.7-6-6V18zm10 7a2 2 0 0 0 0 4h20a2 2 0 0 0 0-4H22zm0 10a2 2 0 0 0 0 4h14a2 2 0 0 0 0-4H22z'/%3E%3Cpath fill='%23ff4d6d' d='M46 41c0-1.1.9-2 2-2h6c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2h-6c-1.1 0-2-.9-2-2v-6z'/%3E%3C/svg%3E" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="bg">
+      <div class="bg__noise" aria-hidden="true"></div>
+      <div class="bg__mesh" aria-hidden="true"></div>
+      <div class="bg__vignette" aria-hidden="true"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="#">
+          <span class="brand__mark" aria-hidden="true">ES</span>
+          <span class="brand__text">Etech Scraper</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__link" href="#features">Features</a>
+          <a class="nav__link" href="#how">How it works</a>
+          <a class="nav__link" href="#privacy">Privacy</a>
+          <a class="nav__link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="topbar__cta">
+          <a class="btn btn--ghost" href="#install">Install</a>
+          <a class="btn btn--primary" href="#get-started">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="get-started">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <div class="pill" role="note" aria-label="Key points">
+              <span class="pill__dot" aria-hidden="true"></span>
+              <span class="pill__text">Manifest V3 · Sitemap discovery · Per-product folders · CSV export</span>
+            </div>
+
+            <h1 class="hero__title">
+              Turn sitemaps into a clean,
+              <span class="hero__title-accent">Shopify-ready product dataset</span>.
+            </h1>
+
+            <p class="hero__lead">
+              Etech Scraper discovers product URLs from sitemap XMLs, scrapes rich product data, downloads images and PDFs,
+              and saves everything into one folder per product. Designed for polite, sequential crawling and long runs.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#install">Install locally</a>
+              <a class="btn btn--ghost btn--lg" href="#how">See workflow</a>
+            </div>
+
+            <div class="hero__meta">
+              <div class="stat">
+                <div class="stat__kicker">Crawl mode</div>
+                <div class="stat__value">Sequential</div>
+              </div>
+              <div class="stat">
+                <div class="stat__kicker">Delay</div>
+                <div class="stat__value">2 seconds</div>
+              </div>
+              <div class="stat">
+                <div class="stat__kicker">Outputs</div>
+                <div class="stat__value">JSON · assets · CSV</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__panel" role="region" aria-label="Popup preview">
+            <div class="panel">
+              <div class="panel__top">
+                <div class="panel__lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="panel__title">Etech Scraper — popup</div>
+                <div class="panel__chip">v1.0</div>
+              </div>
+
+              <div class="panel__body">
+                <div class="panel__row">
+                  <div class="label">Products found</div>
+                  <div class="value">1554</div>
+                </div>
+
+                <div class="panel__row panel__row--stack">
+                  <div class="label">Sitemap URLs</div>
+                  <div class="codebox" role="group" aria-label="Sitemap URLs">
+                    <code id="sitemapExample" class="codebox__code">https://etechcomponents.com/product-sitemap.xml
+https://etechcomponents.com/product-sitemap2.xml</code>
+                    <button class="codebox__btn" type="button" id="btnCopySitemaps">Copy</button>
+                  </div>
+                </div>
+
+                <div class="panel__row panel__row--stack">
+                  <div class="label">Progress</div>
+                  <div class="progress" aria-label="Progress bar">
+                    <div class="progress__bar" style="width: 32%"></div>
+                  </div>
+                  <div class="muted">498 / 1554</div>
+                </div>
+
+                <div class="panel__buttons" aria-label="Actions">
+                  <button class="mini mini--primary" type="button">Fetch products</button>
+                  <button class="mini" type="button">Test (1)</button>
+                  <button class="mini" type="button">Test (5)</button>
+                  <button class="mini mini--accent" type="button">Scrape all</button>
+                </div>
+
+                <div class="panel__log" aria-label="Status log">
+                  <div class="logline">✔ Cue_Dee_Universal_Single_RRU_Support_6651 scraped</div>
+                  <div class="logline">⬇ Downloading images…</div>
+                  <div class="logline">Saved JSON: …\product.json</div>
+                  <div class="logline">Saved first image: …\images\…</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__hint">
+              Runs entirely in your browser using Chrome extension APIs. Output lands in your Chrome Downloads location.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Built for real scraping runs</h2>
+            <p class="section__subtitle">
+              Reliable state, polite crawling, and clean artifacts you can use immediately.
+            </p>
+          </div>
+
+          <div class="grid3">
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">↯</div>
+              <h3 class="card__title">Sitemap discovery</h3>
+              <p class="card__text">
+                Paste sitemap XML links, parse <code>&lt;loc&gt;</code> entries, dedupe URLs, and keep counts in the popup.
+              </p>
+              <ul class="card__list">
+                <li>Namespace-safe parsing</li>
+                <li>CDATA tolerant</li>
+                <li>Verbose error reporting</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">⬚</div>
+              <h3 class="card__title">One folder per product</h3>
+              <p class="card__text">
+                Every product becomes a single folder named from title + SKU + URL hash. No collisions, no mixing.
+              </p>
+              <ul class="card__list">
+                <li><code>product.json</code></li>
+                <li><code>images/</code> (highest res)</li>
+                <li><code>docs/</code> (PDFs, manuals)</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">▦</div>
+              <h3 class="card__title">Shopify-ready export</h3>
+              <p class="card__text">
+                Generate a CSV from scraped results with titles, SKUs, descriptions, categories, brand, image URLs,
+                variations, and specs.
+              </p>
+              <ul class="card__list">
+                <li>CSV download button</li>
+                <li>JSON preserved per product</li>
+                <li>Retry failed URLs</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="how">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">How it works</h2>
+            <p class="section__subtitle">
+              A simple workflow that scales to long runs without extra setup.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step__num">01</div>
+              <div class="step__body">
+                <h3 class="step__title">Fetch product URLs</h3>
+                <p class="step__text">
+                  Add one or more sitemap URLs and click <strong>Fetch Products</strong>. The extension stores the deduped list in
+                  <code>chrome.storage.local</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__num">02</div>
+              <div class="step__body">
+                <h3 class="step__title">Run a test</h3>
+                <p class="step__text">
+                  Use <strong>Test (1)</strong> or <strong>Test (5)</strong> to validate selectors, file outputs, and folders before a full run.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__num">03</div>
+              <div class="step__body">
+                <h3 class="step__title">Scrape everything sequentially</h3>
+                <p class="step__text">
+                  The service worker opens a hidden tab per product, waits for load, collects content script payload,
+                  downloads assets, then delays 2 seconds before the next product.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__num">04</div>
+              <div class="step__body">
+                <h3 class="step__title">Export your dataset</h3>
+                <p class="step__text">
+                  Download the master CSV whenever you’re ready. Each product also retains a full JSON snapshot for auditing
+                  and enrichment.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Install locally (Developer mode)</h2>
+            <p class="section__subtitle">
+              This is the simplest way to run a private scraper extension.
+            </p>
+          </div>
+
+          <div class="install">
+            <ol class="install__list">
+              <li>
+                Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.
+              </li>
+              <li>
+                Click <strong>Load unpacked</strong> and select the extension folder (the one containing <code>manifest.json</code>).
+              </li>
+              <li>
+                Pin <strong>Etech Scraper</strong> in the toolbar. Open it, paste your sitemap URLs, and click <strong>Fetch Products</strong>.
+              </li>
+            </ol>
+
+            <div class="callout">
+              <div class="callout__title">Output location</div>
+              <div class="callout__text">
+                Files download into your Chrome Downloads location. You can set it to a custom folder in
+                <strong>Chrome → Settings → Downloads</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="privacy">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Privacy & safety</h2>
+            <p class="section__subtitle">
+              Transparent behavior, minimal permissions, and clear output paths.
+            </p>
+          </div>
+
+          <div class="grid2">
+            <article class="card card--flat">
+              <h3 class="card__title">Runs locally</h3>
+              <p class="card__text">
+                Scraping happens in your browser via a Manifest V3 service worker and content script. No server-side
+                processing is required.
+              </p>
+            </article>
+
+            <article class="card card--flat">
+              <h3 class="card__title">Polite crawling</h3>
+              <p class="card__text">
+                Sequential scraping with a fixed delay helps reduce load. The extension cleans up tabs and persists progress
+                in storage.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">FAQ</h2>
+            <p class="section__subtitle">
+              Quick answers to the most common setup questions.
+            </p>
+          </div>
+
+          <div class="faq">
+            <details class="faq__item">
+              <summary class="faq__q">Why do downloads sometimes ignore folders?</summary>
+              <div class="faq__a">
+                Some Chrome configurations can flatten download filenames. Etech Scraper uses a filename determination hook to
+                force per-product folders and prevent asset mixing.
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__q">How are folders named?</summary>
+              <div class="faq__a">
+                Each product folder uses <code>Title__SKU__Hash</code>. The hash comes from the product URL to guarantee uniqueness.
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__q">What data is captured?</summary>
+              <div class="faq__a">
+                Title, price, SKU, brand, breadcrumbs, description, short description, images, documents, specs tables, variations,
+                and an additional <code>technicalData</code> object when a Technical Data table exists.
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__q">Can I pause and resume?</summary>
+              <div class="faq__a">
+                Yes. The popup supports pause/resume and retry for failed URLs. Progress and results persist in
+                <code>chrome.storage.local</code>.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container cta__inner">
+          <div class="cta__copy">
+            <h2 class="cta__title">Ready to run a clean scrape?</h2>
+            <p class="cta__text">
+              Start with a 1-product test, validate outputs, then scrape everything with confidence.
+            </p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--primary btn--lg" href="#install">Install locally</a>
+            <a class="btn btn--ghost btn--lg" href="#features">Explore features</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="brand brand--small">
+            <span class="brand__mark" aria-hidden="true">ES</span>
+            <span class="brand__text">Etech Scraper</span>
+          </div>
+          <div class="footer__muted">
+            Designed for sitemap-driven product scraping and structured exports.
+          </div>
+        </div>
+
+        <div class="footer__right">
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#install">Install</a>
+          <a class="footer__link" href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
